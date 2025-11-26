@@ -1,0 +1,71 @@
+﻿@model WebFilmes.Models.FilmeViewModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<form asp-controller="Filmes" asp-action="Index">
+    <p>
+        <select asp-for="Genero"
+                asp-items="Model.Generos">
+            <option value="">Todos</option>
+        </select>
+        Título: <input type="text" name="NomeFilme" />
+        <input type="submit" value="Buscar" />
+
+    </p>
+</form>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Filmes[0].Titulo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Filmes[0].DataLancamento)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Filmes[0].Genero)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Filmes[0].Preco)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Filmes[0].Avaliacao)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Filmes)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Titulo)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.DataLancamento)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Genero)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Preco)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Avaliacao)
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                    <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
